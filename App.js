@@ -7,6 +7,7 @@ let originalData = [];
 const styles = StyleSheet.create({
   card:{flexDirection:'row',alignItems:'center',backgroundColor:'#fff',margin:10,padding:12,borderRadius:12,elevation:3,shadowColor:'#000',shadowOpacity:.1,shadowRadius:4,shadowOffset:{width:0,height:2}},
   name:{flex:1,fontSize:23,marginLeft:8},
+  type:{fontSize:16,color:{color},marginRight:12},
   img:{width:120,height:120},
   search:{borderWidth:1,margin:10,padding:10,borderRadius:8,backgroundColor:'#f5f5f5',borderColor:'#ddd'}
 });
@@ -30,8 +31,8 @@ const App = () => {
 
     const renderItem = ({item}) => (
         <View style={styles.card}>
-            <FontAwesome6 name="cat" size={24} color="black"/>
             <Text style={styles.name}>{item.pokemon_name}</Text>
+            <Text style={styles.type}>{item.pokemon_type}</Text>
             <Image source={{uri:item.pokemon_pic}} style={styles.img} resizeMode="contain"/>
         </View>
     );
@@ -40,6 +41,7 @@ const App = () => {
         <View style={{flex:1,backgroundColor:'#fafafa'}}>
             <StatusBar/>
             <Text style={{margin:10,fontSize:16,fontWeight:'600'}}>Search:</Text>
+            <FontAwesome6 name="cat" size={24} color="black"/>
             <TextInput style={styles.search} onChangeText={FilterData}/>
             <FlatList data={myData} renderItem={renderItem} keyExtractor={item=>item.idpokemon?.toString()}/>
         </View>
